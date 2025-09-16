@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 لعبة الألوان</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1>🎮 لعبة الألوان</h1>
+
+  <!-- الرصيد -->
+  <section id="balance">
+    <h2>💰 رصيدي</h2>
+    <p id="balance-amount">0.00 $</p>
+  </section>
+
+  <!-- الشحن -->
+  <section id="deposit">
+    <h2>📥 شحن الرصيد</h2>
+    <input type="number" id="dep-amount" placeholder="المبلغ $" min="1">
+    <input type="text" id="dep-wallet" placeholder="عنوان محفظتك">
+    <input type="text" id="dep-tx" placeholder="رقم التحويل (TX)">
+    <button onclick="sendDeposit()">إرسال طلب شحن</button>
+    <p class="hint">⚠️ التنبيه: التحويل يجب أن يكون TRC20</p>
+  </section>
+
+  <!-- السحب -->
+  <section id="withdraw">
+    <h2>📤 سحب الرصيد</h2>
+    <input type="number" id="with-amount" placeholder="المبلغ $" min="1">
+    <input type="text" id="with-wallet" placeholder="عنوان المحفظة">
+    <button onclick="sendWithdraw()">إرسال طلب سحب</button>
+  </section>
+
+  <!-- اختيار الفريق -->
+  <section id="choose-color">
+    <h2>اختر لون فريقك + المبلغ</h2>
+    <input type="number" id="bet-amount" placeholder="المبلغ $" min="1">
+    <button onclick="chooseColor('red')">🔴 الأحمر</button>
+    <button onclick="chooseColor('blue')">🔵 الأزرق</button>
+  </section>
+
+  <!-- شاشة القرعة -->
+  <section id="lottery" style="display:none;">
+    <h2>⏳ القرعة تبدأ بعد <span id="draw-timer">10</span> ثانية</h2>
+    <div id="lottery-result"></div>
+  </section>
+
+  <!-- ساحة اللعب -->
+  <section id="arena" style="display:none;">
+    <h2>⚔️ ساحة التحدي</h2>
+    <div id="bar">
+      <div id="red-side"></div>
+      <div id="blue-side"></div>
+    </div>
+    <p>النسبة الحمراء: <span id="red-percent">50</span>% | النسبة الزرقاء: <span id="blue-percent">50</span>%</p>
+  </section>
+</body>
+</html>
